@@ -118,6 +118,22 @@ uv run mded examples/showcase.md
 
 Rendering is tested headlessly with Textual's pilot; tests do not need a TTY.
 
+### Standalone binary
+
+```console
+uv sync --extra build
+uv run python scripts/build.py            # dist/mded.exe   (~16 MB)
+uv run python scripts/build.py --onedir   # dist/mded/      (~33 MB)
+```
+
+A one-file build unpacks itself on launch (about 1.7 s to first paint); the
+folder build starts in about 0.35 s. PyInstaller cannot cross-compile, so each
+platform's artefact must be built on that platform.
+
+Two things beyond the imports need to be bundled: the data files shipped by
+Textual, Rich and the Markdown plugins, and `src/mded/styles/app.tcss`.
+`scripts/build.py` collects the former and adds the latter explicitly.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

@@ -113,6 +113,35 @@ Run:
 uv run pytest
 ```
 
+## Packaging
+
+`scripts/build.py` wraps PyInstaller; `packaging/entry.py` is the frozen entry
+point (same as `python -m mded`).
+
+| Mode | Size | Cold start | Notes |
+| --- | --- | --- | --- |
+| `--onefile` | ~16 MB | ~1.7 s | single file, unpacks to temp each run |
+| `--onedir` | ~33 MB | ~0.35 s | folder, best for installers |
+
+Three things break naive freezing and are handled in the script:
+
+1. `CSS_PATH = "styles/app.tcss"` is resolved next to the `mded` package, so
+   the stylesheet must be added as data (`--add-data ...;mded/styles`).
+2. Textual, Rich, `markdown_it`, `mdit_py_plugins` and `linkify_it` load data
+   files at runtime; `--collect-all` keeps them intact.
+3. The Markdown plugins are imported by name from `flavors.py`, so they are
+   collected explicitly rather than left to import analysis.
+
+The result is a console executable: it still needs a terminal, so Windows
+builds should be marked as such in the installer, and macOS builds need
+signing/notarisation to open without a warning.
+
+PyInstaller is not a cross-compiler. CI would need one job per platform
+(`windows-latest`, `macos-latest`, `ubuntu-latest`), each running
+`uv sync --extra build && uv run python scripts/build.py` and uploading
+`dist/`. For users who already have Python, `uv tool install` remains smaller
+and faster to update.
+
 The screenshot used in the README is generated from a headless app:
 
 ```console
