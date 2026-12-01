@@ -92,7 +92,12 @@ DocumentView.wide #page {
     margin: 0;
 }
 
-.md-quote-last {
+.md-quote > :first-child {
+    margin-top: 0;
+}
+
+.md-quote > :last-child,
+.md-quote .md-quote-last {
     margin-bottom: 0;
 }
 

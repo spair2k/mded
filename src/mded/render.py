@@ -40,6 +40,7 @@ class MarkdownRenderer:
         self.palette = palette
         self.inline = InlineRenderer(palette)
         self.result = RenderedDocument()
+        self._quote_depth = 0
 
     def render(self, source: str, flavor: Flavor) -> RenderedDocument:
         self.result = RenderedDocument()
@@ -71,7 +72,11 @@ class MarkdownRenderer:
         if token_type == "ordered_list_open":
             return self._list(node, ordered=True)
         if token_type == "blockquote_open":
-            children = self._blocks(node)
+            self._quote_depth += 1
+            try:
+                children = self._blocks(node)
+            finally:
+                self._quote_depth -= 1
             if children:
                 children[-1].add_class("md-quote-last")
             return Vertical(*children, classes="md-quote")
@@ -98,7 +103,7 @@ class MarkdownRenderer:
         if inline is None:
             return None
         level = int(node.token.tag.lstrip("h") or 1)
-        text = self.inline.render(inline)
+        text = self.inline.render(inline, self._inline_color())
         label = plain_text(inline)
         widget = Static(text, classes=f"md-heading md-h{level}", markup=False)
         self.result.headings.append(Heading(level=level, text=label or "—", widget=widget))
@@ -110,10 +115,13 @@ class MarkdownRenderer:
         inline = node.find("inline")
         if inline is None:
             return None
-        text = self.inline.render(inline)
+        text = self.inline.render(inline, self._inline_color())
         if not text.plain.strip():
             return None
         return Static(text, classes="md-paragraph", markup=False)
+
+    def _inline_color(self) -> str | None:
+        return self.palette.quote if self._quote_depth else None
 
     def _code(self, node: Node) -> Widget:
         code = node.token.content.rstrip("\n")

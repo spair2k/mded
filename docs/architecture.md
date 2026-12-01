@@ -63,7 +63,12 @@ blocks. Supporting a new syntax node means adding a branch in
 ## Styling
 
 Two palettes (`ink`, `paper`) declare semantic colours: `heading`, `dim`,
-`accent`, `mark`, `rule`, `code_bg`, `quote`. They are exposed twice:
+`accent`, `mark`, `rule`, `code_bg`. Blockquote text is not pinned: it is
+derived from `foreground` mixed 82% towards `background`, so any future theme
+gets a readable quote automatically, and blockquote text inherits that colour
+for emphasis and images instead of snapping back to body text.
+
+Colours are exposed twice:
 
 1. as Textual theme variables for `app.tcss` via `App.get_css_variables()`
    (custom variables must exist before the stylesheet is parsed);
@@ -72,6 +77,10 @@ Two palettes (`ink`, `paper`) declare semantic colours: `heading`, `dim`,
 
 Because Rich styles are baked, changing a theme re-renders the document. CSS
 variables update immediately; the re-render keeps both halves in sync.
+
+`tests/test_theme.py` enforces the contract: body text ≥ 7:1 contrast against
+the page, secondary text and quotes ≥ 4.5:1. Add a palette and the test tells
+you whether it is legible.
 
 ## Phase 2 shape
 

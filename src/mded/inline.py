@@ -19,9 +19,14 @@ class InlineRenderer:
     def __init__(self, palette: Palette) -> None:
         self.palette = palette
 
-    def render(self, node: Node) -> Text:
+    def render(self, node: Node, color: str | None = None) -> Text:
+        """Render an inline node; ``color`` is the surrounding block's colour.
+
+        Inline markup (emphasis, images, HTML) inherits it so a blockquote can
+        restyle its text without losing bold/italic.
+        """
         text = Text()
-        self._walk(node, text, {})
+        self._walk(node, text, {"color": color} if color else {})
         return text
 
     def _walk(self, node: Node, text: Text, style: dict) -> None:
@@ -81,7 +86,8 @@ class InlineRenderer:
         label = alt or Path(source).name or "image"
         text.append(" ", self._style(style))
         text.append("▧ ", self._style({**style, "color": self.palette.mark}))
-        text.append(label, self._style({**style, "color": self.palette.foreground}))
+        label_color = style.get("color", self.palette.foreground)
+        text.append(label, self._style({**style, "color": label_color}))
 
     def _html_inline(self, content: str, text: Text, style: dict) -> None:
         lowered = content.lower()

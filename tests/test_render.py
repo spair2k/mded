@@ -27,6 +27,10 @@ def _text(widget) -> str:
     return getattr(content, "plain", str(content))
 
 
+def _content(widget):
+    return getattr(widget, "_Static__content", "")
+
+
 def _descendants(widgets):
     for widget in widgets:
         yield widget
@@ -90,3 +94,15 @@ def test_nested_lists_render_recursively() -> None:
     classes = _classes(doc.widgets)
     assert "md-list" in classes
     assert sum(1 for widget in _children(doc.widgets[0]) if "md-list-row" in widget.classes) == 1
+
+
+def test_blockquote_text_uses_the_quote_colour() -> None:
+    doc = render_markdown("> plain and **bold**\n", GFM, INK)
+    quote = doc.widgets[0]
+    assert "md-quote" in quote.classes
+    paragraph = _children(quote)[0]
+    content = _content(paragraph)
+    assert content.plain == "plain and bold"
+    colors = {span.style.color.triplet.hex for span in content.spans if span.style.color}
+    assert colors == {INK.quote}
+    assert any(span.style.bold for span in content.spans)

@@ -27,6 +27,19 @@ from textual.app import Theme
 from mded import __version__
 
 
+def _mix(foreground: str, background: str, amount: float) -> str:
+    """Blend ``foreground`` into ``background``.
+
+    ``amount`` is the share of the foreground: 1.0 gives the text colour,
+    0.0 the page colour.  Used to derive secondary text that always follows
+    the theme's main colour instead of being pinned per palette.
+    """
+    fg = [int(foreground[i : i + 2], 16) for i in (1, 3, 5)]
+    bg = [int(background[i : i + 2], 16) for i in (1, 3, 5)]
+    mixed = [round(f * amount + b * (1 - amount)) for f, b in zip(fg, bg, strict=True)]
+    return "#{:02x}{:02x}{:02x}".format(*mixed)
+
+
 @dataclass(frozen=True)
 class Palette:
     """A small, opinionated set of colours used by both CSS and Rich."""
@@ -44,7 +57,13 @@ class Palette:
     rule: str
     code_bg: str
     code_fg: str
-    quote: str
+    quote: str = ""
+
+    def __post_init__(self) -> None:
+        # Quote text is the main text colour pulled towards the page, so every
+        # palette (including future dark ones) keeps a readable blockquote.
+        if not self.quote:
+            object.__setattr__(self, "quote", _mix(self.foreground, self.background, 0.82))
 
     @property
     def theme_name(self) -> str:
@@ -89,14 +108,13 @@ INK = Palette(
     background="#0e1013",
     surface="#14171b",
     foreground="#c9ced6",
-    dim="#737b86",
+    dim="#7e8288",
     heading="#f1f3f6",
     accent="#a9c7fa",
     mark="#c8a76b",
     rule="#262b33",
     code_bg="#171b21",
     code_fg="#c9ced6",
-    quote="#9aa3ae",
 )
 
 PAPER = Palette(
@@ -106,14 +124,13 @@ PAPER = Palette(
     background="#fcfbf8",
     surface="#f2f0ea",
     foreground="#2c3037",
-    dim="#858b94",
+    dim="#6a6d71",
     heading="#12151a",
     accent="#33609c",
     mark="#9b6d34",
     rule="#e1ddd3",
     code_bg="#f2efe7",
     code_fg="#33373d",
-    quote="#5f6670",
 )
 
 PALETTES: dict[str, Palette] = {palette.id: palette for palette in (INK, PAPER)}

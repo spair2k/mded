@@ -7,6 +7,7 @@ from textual.widgets import Static
 
 from mded.app import MdedApp
 from mded.screens import FlavorScreen, HelpScreen, TocScreen
+from mded.theme import INK, PAPER
 
 SHOWCASE = Path(__file__).parents[1] / "examples" / "showcase.md"
 README = Path(__file__).parents[1] / "README.md"
@@ -81,6 +82,30 @@ def test_theme_and_width_toggle() -> None:
             await pilot.pause()
             assert app.wide is False
             assert not app.query_one("#scroller").has_class("wide")
+
+    run(main())
+
+
+def test_theme_switch_repaints_quote_text() -> None:
+    async def main() -> None:
+        app = MdedApp(paths=[SHOWCASE], theme="ink")
+        async with app.run_test(size=(100, 32)) as pilot:
+            await pilot.pause()
+            quote = app.query(".md-quote .md-paragraph").first()
+            assert quote.styles.color.hex.lower() == INK.quote
+
+            await pilot.press("c")
+            await pilot.pause()
+            quote = app.query(".md-quote .md-paragraph").first()
+            assert quote.styles.color.hex.lower() == PAPER.quote
+
+            span_colors = {
+                span.style.color.triplet.hex
+                for span in quote.content.spans
+                if span.style.color is not None
+            }
+            assert INK.quote not in span_colors
+            assert PAPER.quote in span_colors
 
     run(main())
 
