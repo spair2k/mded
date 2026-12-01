@@ -1,0 +1,333 @@
+Screen {
+    background: $background;
+}
+
+/* ---------------------------------------------------------------- page */
+
+DocumentView {
+    height: 1fr;
+    width: 100%;
+    align-horizontal: center;
+    padding: 0;
+    scrollbar-size-vertical: 1;
+    scrollbar-background: $background;
+    scrollbar-color: $md-rule;
+    scrollbar-color-hover: $md-dim;
+    scrollbar-color-active: $md-dim;
+}
+
+#page {
+    width: 100%;
+    max-width: 106;
+    height: auto;
+    padding: 1 4 2 4;
+}
+
+DocumentView.wide #page {
+    max-width: 100%;
+    padding: 1 2 2 2;
+}
+
+/* -------------------------------------------------------------- blocks */
+
+.md-heading {
+    width: 100%;
+    color: $md-heading;
+    text-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.md-h1 {
+    margin-top: 1;
+    margin-bottom: 1;
+    border-bottom: solid $md-rule;
+}
+
+.md-h2 {
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+.md-h3 {
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+.md-h4,
+.md-h5,
+.md-h6 {
+    color: $md-dim;
+    margin-top: 1;
+    margin-bottom: 1;
+}
+
+.md-h5 {
+    text-style: bold italic;
+}
+
+.md-h6 {
+    text-style: italic;
+}
+
+.md-paragraph {
+    width: 100%;
+    margin: 0 0 1 0;
+}
+
+.md-quote {
+    width: 100%;
+    height: auto;
+    margin: 1 0;
+    padding-left: 2;
+    border-left: heavy $md-mark;
+    color: $md-quote;
+}
+
+.md-quote .md-paragraph {
+    color: $md-quote;
+}
+
+.md-quote .md-quote {
+    margin: 0;
+}
+
+.md-quote-last {
+    margin-bottom: 0;
+}
+
+.md-code {
+    width: 100%;
+    height: auto;
+    margin: 1 0;
+    padding: 1 2;
+    background: $md-code-bg;
+    border-left: heavy $md-rule;
+}
+
+.md-rule {
+    color: $md-rule;
+    margin: 1 0;
+}
+
+.md-table {
+    width: 100%;
+    height: auto;
+    margin: 1 0;
+}
+
+.md-meta {
+    width: 100%;
+    height: auto;
+    margin: 0 0 1 0;
+    padding-left: 2;
+    border-left: heavy $md-rule;
+    color: $md-dim;
+}
+
+.md-html {
+    width: 100%;
+    height: auto;
+    margin: 0 0 1 0;
+    color: $md-dim;
+}
+
+/* --------------------------------------------------------------- lists */
+
+.md-list {
+    width: 100%;
+    height: auto;
+    margin: 0 0 1 0;
+}
+
+.md-list-row {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.md-list-marker {
+    width: auto;
+    min-width: 2;
+    margin-right: 1;
+    color: $md-mark;
+    text-align: right;
+}
+
+.md-list-content {
+    width: 1fr;
+    height: auto;
+}
+
+.md-list-content .md-paragraph {
+    margin: 0;
+}
+
+.md-list .md-list {
+    margin: 0;
+    padding-left: 1;
+}
+
+.md-list .md-code,
+.md-list .md-quote,
+.md-list .md-table {
+    margin: 1 0 0 0;
+}
+
+/* ---------------------------------------------------- definition lists */
+
+.md-dl {
+    width: 100%;
+    height: auto;
+    margin: 1 0;
+}
+
+.md-dt {
+    width: 100%;
+    text-style: bold;
+    margin: 0;
+}
+
+.md-dd {
+    width: 100%;
+    height: auto;
+    padding-left: 2;
+}
+
+.md-dd .md-paragraph {
+    margin: 0 0 1 0;
+}
+
+/* ----------------------------------------------------------- footnotes */
+
+.md-footnotes {
+    width: 100%;
+    height: auto;
+    margin: 1 0;
+}
+
+.md-fn-rule {
+    color: $md-rule;
+    margin: 1 0;
+}
+
+.md-fn-row {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.md-fn-marker {
+    width: auto;
+    min-width: 3;
+    margin-right: 1;
+    color: $md-mark;
+}
+
+.md-fn-content {
+    width: 1fr;
+    height: auto;
+    color: $md-dim;
+}
+
+.md-fn-content .md-paragraph {
+    color: $md-dim;
+    margin: 0;
+}
+
+/* --------------------------------------------------------- status bar */
+
+StatusBar {
+    dock: bottom;
+    height: 1;
+    width: 100%;
+    background: $md-code-bg;
+    color: $md-dim;
+    padding: 0 1;
+}
+
+#status-main {
+    width: 1fr;
+    height: 1;
+    text-wrap: nowrap;
+    text-overflow: ellipsis;
+}
+
+#status-hints {
+    width: auto;
+    height: 1;
+    color: $md-dim;
+    text-wrap: nowrap;
+}
+
+/* ------------------------------------------------------------ dialogs */
+
+TocScreen,
+FlavorScreen,
+HelpScreen {
+    align: center middle;
+    background: $background;
+}
+
+#dialog {
+    width: 68;
+    max-width: 92%;
+    height: auto;
+    max-height: 80%;
+    padding: 1;
+    background: $surface;
+    border: solid $md-rule;
+}
+
+.md-dialog-wide {
+    width: 88;
+    height: 88%;
+}
+
+#dialog-title {
+    width: 100%;
+    color: $md-heading;
+    text-style: bold;
+    padding: 0 1 1 1;
+}
+
+#dialog-list {
+    width: 100%;
+    height: auto;
+    max-height: 24;
+    background: transparent;
+    padding: 0 1;
+}
+
+#dialog-list > .option-list--option {
+    padding: 0 1;
+    background: transparent;
+}
+
+#dialog-list > .option-list--option-highlighted,
+#dialog-list:focus > .option-list--option-highlighted {
+    background: $md-rule;
+    color: $md-heading;
+}
+
+.dialog-hint {
+    width: 100%;
+    color: $md-dim;
+    padding: 1 1 0 1;
+}
+
+#help-scroll {
+    width: 100%;
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+    scrollbar-background: $surface;
+    scrollbar-color: $md-rule;
+    scrollbar-color-hover: $md-dim;
+    scrollbar-color-active: $md-dim;
+}
+
+#help-body {
+    width: 100%;
+    height: auto;
+    padding: 0 1;
+}
