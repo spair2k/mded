@@ -1,4 +1,4 @@
-# mded
+# Markdown Editor (mded)
 
 A minimalist terminal Markdown viewer built with **Python + Textual**.
 
